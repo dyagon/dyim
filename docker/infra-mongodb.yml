@@ -1,0 +1,21 @@
+# MongoDB 文档库
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: dyim-mongodb
+    ports:
+      - "${MONGODB_PORT:-27017}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-mongopass}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-dyim}
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - dyim-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3

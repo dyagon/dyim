@@ -1,0 +1,40 @@
+# 环境变量（含密码）
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+tmp/
+temp/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node.js 客户端
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 前端构建产物
+dist/
+build/
+
+# 覆盖率与打包缓存
+coverage/
+.nyc_output/
+

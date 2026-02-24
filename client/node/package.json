@@ -1,0 +1,12 @@
+{
+  "name": "dyim-node-client",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "protobufjs": "^7.2.6"
+  }
+}

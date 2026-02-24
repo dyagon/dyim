@@ -1,0 +1,2 @@
+rocketmq:
+  endpoints: ${ROCKETMQ_ENDPOINTS:localhost:8081}

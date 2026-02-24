@@ -1,0 +1,43 @@
+# RocketMQ 消息队列
+services:
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.3.2
+    container_name: dyim-rocketmq-namesrv
+    ports:
+      - "${ROCKETMQ_NAMESRV_PORT:-9876}:9876"
+    networks:
+      - dyim-net
+    command: sh mqnamesrv
+    restart: unless-stopped
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.3.2
+    container_name: dyim-rocketmq-broker
+    ports:
+      - 10909:10909
+      - 10911:10911
+      - 10912:10912
+    environment:
+      - NAMESRV_ADDR=rocketmq-namesrv:9876
+    depends_on:
+      - rocketmq-namesrv
+    networks:
+      - dyim-net
+    command: sh mqbroker
+    restart: unless-stopped
+
+  rocketmq-proxy:
+    image: apache/rocketmq:5.3.2
+    container_name: dyim-rocketmq-proxy
+    ports:
+      - "${ROCKETMQ_PROXY_GRPC_PORT:-8080}:8080"
+      - "${ROCKETMQ_PROXY_HTTP_PORT:-8081}:8081"
+    environment:
+      - NAMESRV_ADDR=rocketmq-namesrv:9876
+    depends_on:
+      - rocketmq-broker
+      - rocketmq-namesrv
+    networks:
+      - dyim-net
+    command: sh mqproxy
+    restart: unless-stopped

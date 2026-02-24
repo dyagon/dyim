@@ -1,0 +1,56 @@
+syntax = "proto3";
+package dyim.protocol;
+
+option java_package = "com.dyim.shared.protocol";
+option java_outer_classname = "PacketProto";
+
+// 包类型
+enum PacketType {
+  UNKNOWN = 0;
+  LOGIN = 1;
+  LOGIN_ACK = 2;
+  CHAT = 3;
+  CHAT_ACK = 4;
+  HEARTBEAT = 5;
+  HEARTBEAT_ACK = 6;
+}
+
+// 统一包体（TCP 帧内为 length(4) + 本消息序列化）
+message Packet {
+  PacketType type = 1;
+  oneof body {
+    LoginPacket login = 2;
+    LoginAckPacket login_ack = 3;
+    ChatPacket chat = 4;
+    ChatAckPacket chat_ack = 5;
+    HeartbeatPacket heartbeat = 6;
+    HeartbeatAckPacket heartbeat_ack = 7;
+  }
+}
+
+message LoginPacket {
+  string token = 1;
+}
+
+message LoginAckPacket {
+  int64 uid = 1;
+  int32 code = 2;  // 见 ErrorCode
+}
+
+message ChatPacket {
+  string content = 1;
+  int64 to_uid = 2;   // 0 表示群发/广播
+}
+
+message ChatAckPacket {
+  int64 msg_id = 1;
+  int32 code = 2;
+}
+
+message HeartbeatPacket {
+  int64 timestamp = 1;
+}
+
+message HeartbeatAckPacket {
+  int64 server_time = 1;
+}

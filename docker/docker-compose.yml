@@ -1,0 +1,18 @@
+name: dyim
+# 基础设施：通过 include 引入各 infra-xxx 子配置
+
+include:
+  - infra-nacos.yml
+  - infra-rocketmq.yml
+  - infra-redis.yml
+  - infra-mongodb.yml
+  - infra-postgres.yml
+
+networks:
+  dyim-net:
+    driver: bridge
+
+volumes:
+  redis-data:
+  mongodb-data:
+  postgres-data:
