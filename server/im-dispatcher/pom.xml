@@ -9,31 +9,22 @@
         <version>0.1.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
-    <artifactId>im-netty-gateway</artifactId>
-    <name>im-netty-gateway</name>
-    <description>Netty TCP Gateway：注册 Redis、鉴权、Chat 投递 MQ</description>
+    <artifactId>im-dispatcher</artifactId>
+    <name>im-dispatcher</name>
+    <description>Dispatcher：返回可用 Gateway IP 列表</description>
 
     <dependencies>
         <dependency>
             <groupId>com.dyim</groupId>
-            <artifactId>dyim-shared</artifactId>
+            <artifactId>im-proto</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.rocketmq</groupId>
-            <artifactId>rocketmq-client-java</artifactId>
-            <version>${rocketmq-client.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.netty</groupId>
-            <artifactId>netty-all</artifactId>
         </dependency>
     </dependencies>
 </project>

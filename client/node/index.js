@@ -12,7 +12,7 @@ async function main() {
     process.exit(1);
   }
 
-  const protoPath = path.join(__dirname, '../../dyim-shared/src/main/proto/packet.proto');
+  const protoPath = path.join(__dirname, '../../proto/packet.proto');
   const root = await protobuf.load(protoPath);
   const Packet = root.lookupType('dyim.protocol.Packet');
   const PacketTypeEnum = root.lookupEnum('dyim.protocol.PacketType');

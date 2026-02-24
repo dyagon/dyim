@@ -9,8 +9,8 @@
         <version>0.1.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
-    <artifactId>dyim-shared</artifactId>
-    <name>dyim-shared</name>
+    <artifactId>im-proto</artifactId>
+    <name>im-proto</name>
     <description>公共模块：Packet 协议、错误码、Protobuf</description>
 
     <dependencies>
@@ -53,6 +53,8 @@
                 <artifactId>protobuf-maven-plugin</artifactId>
                 <version>0.6.1</version>
                 <configuration>
+                    <!-- proto 文件位置：项目根目录 proto/ -->
+                    <protoSourceRoot>${project.basedir}/../../proto</protoSourceRoot>
                     <protocArtifact>com.google.protobuf:protoc:${protobuf.version}:exe:${os.detected.classifier}</protocArtifact>
                     <outputDirectory>${project.build.directory}/generated-sources/protobuf/java</outputDirectory>
                     <clearOutputDirectory>false</clearOutputDirectory>

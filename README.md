@@ -80,11 +80,11 @@ docker compose down -v
 
 | 模块 | 说明 | 端口/入口 |
 |------|------|-----------|
-| **dyim-shared** | 公共库：Packet 协议（Protobuf）、错误码、帧常量 | - |
+| **im-proto** | 公共库：Packet 协议（Protobuf）、错误码、帧常量 | - |
 | **im-auth** | 登录服务：`POST /login` → `{token, uid}` | 8082 |
 | **im-dispatcher** | 调度：`GET /gateways` → 从 Redis 返回可用 Gateway 列表 | 8083 |
-| **im-netty-gateway** | TCP 网关：注册 Redis、LengthField 解帧、Login 鉴权、Chat 投递 MQ | TCP 9090 |
-| **im-mq-consumer** | 调试消费者：订阅 dyim_chat，打印 msgId 与 body | - |
+| **im-netty-server** | TCP 网关：注册 Redis、LengthField 解帧、Login 鉴权、Chat 投递 MQ | TCP 9090 |
+| **mq-consumer** | 调试消费者：订阅 dyim_chat，打印 msgId 与 body | - |
 | **im-client** | 测试客户端：Auth 登录 → 获取 Gateway → TCP 发 Login/Chat/定时 Heartbeat | - |
 
 ### 编译
@@ -98,8 +98,8 @@ mvn compile
 1. **基础设施**：在 `docker/` 下执行 `docker compose up -d`，并创建 Topic `dyim_chat`（见上）。
 2. **Auth**：`mvn -pl im-auth spring-boot:run`
 3. **Dispatcher**：`mvn -pl im-dispatcher spring-boot:run`
-4. **Gateway**：`mvn -pl im-netty-gateway spring-boot:run`
-5. **MQ Consumer（可选）**：`mvn -pl im-mq-consumer spring-boot:run`
+4. **Gateway**：`mvn -pl im-netty-server spring-boot:run`
+5. **MQ Consumer（可选）**：`mvn -pl mq-consumer spring-boot:run`
 6. **测试客户端**：`mvn -pl im-client exec:java`
 
 客户端默认连 `localhost:8082`（Auth）、`localhost:8083`（Dispatcher）、Gateway 由 Dispatcher 返回（默认 `localhost:9090`）。可通过 `-Dauth.base=...`、`-Ddispatch.base=...` 覆盖。

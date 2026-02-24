@@ -12,12 +12,10 @@
     <description>即时消息通信系统</description>
 
     <modules>
-        <module>dyim-shared</module>
+        <module>im-proto</module>
         <module>im-auth</module>
         <module>im-dispatcher</module>
-        <module>im-netty-gateway</module>
-        <module>im-mq-consumer</module>
-        <module>im-client</module>
+        <module>im-netty-server</module>
     </modules>
 
     <parent>
@@ -43,7 +41,7 @@
             </dependency>
             <dependency>
                 <groupId>com.dyim</groupId>
-                <artifactId>dyim-shared</artifactId>
+                <artifactId>im-proto</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
